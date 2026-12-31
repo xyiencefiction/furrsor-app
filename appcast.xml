@@ -1,0 +1,31 @@
+<?xml version="1.0" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Furrsor</title>
+        <sparkle:bundleIdentifier>com.lexyfilbert.Furrsor</sparkle:bundleIdentifier>
+        <item>
+            <title>1.0</title>
+            <pubDate>Thu, 31 Dec 2026 11:34:48 +0700</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[# The first Furrsor
+
+A small cat or dog walks beside your pointer.
+
+- It pats your clicks, rolls when you scroll, helps you carry a file, and falls asleep when you rest.
+- 51 breeds to start from. Change the ears, tail, coat, eyes and voice, and add markings of your own.
+- 81 things to wear, in your own colours and patterns, with an outfit for the day and one for the night.
+- Bring your own cat or dog: Furrsor Maker turns a photo into a pet.
+- It steps aside while you type, during films, and in screenshots.
+- It asks for no permission, and sends nothing about you.
+]]></description>
+            <enclosure url="https://github.com/xyiencefiction/furrsor-app/releases/download/v1.0/Furrsor-1.0.dmg" length="8054272" type="application/octet-stream" sparkle:edSignature="Hp7imuuVQrGwieJjXiAqS1Y+pxX1YZDMqL29ouiv0SUzdq70MtzNbMwWkcJKhwSl2I9vkZ2FyTS/SOU/R1R+Aw=="></enclosure>
+        </item>
+    </channel>
+</rss><!-- sparkle-signatures:
+edSignature: fsogLYHTovG39sdIWIpbvc0L6Qlds5LtpNA2Skp9BezBizljcEaMhSmwiquI7nsTU9/4OY0ph70v0HdwTgUWBg==
+length: 1853
+-->
