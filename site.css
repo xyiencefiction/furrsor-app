@@ -1,0 +1,86 @@
+/* The colours are those of Furrsor's own window, by day and by night. */
+@font-face { font-family: Nunito; src: url(fonts/nunito.woff2) format('woff2'); font-weight: 200 1000; font-display: swap; }
+:root {
+  color-scheme: light dark;
+  --linen: #F3EBDD; --card: #FBF6EC; --ink: #3A2B20; --muted: #695746; --line: #DCCDB6; --accent: #A4502D; --on-accent: #FFF6EA; --clay: #EBD3BF; --olive: #626D3B;
+  --glass: rgb(251 246 236 / .86); --shine: rgb(255 255 255 / .75); --drop: rgb(70 40 20 / .22);
+  --wood: #8A5230; --wood-dark: #5F351D;
+  --font: Nunito, ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --linen: #211A15; --card: #2B221C; --ink: #F1E6D6; --muted: #BBA892; --line: #463A2F; --accent: #D07F55; --on-accent: #22150D; --clay: #4A3326; --olive: #A3AF78;
+  --glass: rgb(43 34 28 / .86); --shine: rgb(255 240 220 / .16); --drop: rgb(0 0 0 / .45);
+  --wood: #5B3722; --wood-dark: #341D10;
+} }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--linen); color: var(--ink); font: 500 17px/1.55 var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; } ol, ul { list-style: none; } img { display: block; max-width: 100%; } [hidden] { display: none !important; }
+h1, h2, h3 { font-weight: 900; letter-spacing: -.015em; line-height: 1.12; text-wrap: balance; }
+h2 { font-size: clamp(30px, 4.4vw, 46px); } h3 { font-size: 21px; letter-spacing: -.005em; }
+p, li, dd { text-wrap: pretty; } strong { font-weight: 800; }
+a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+code { font: 600 .88em ui-monospace, Menlo, monospace; background: var(--clay); border-radius: 6px; padding: 1px 6px; }
+.skip { position: absolute; left: 16px; top: -60px; z-index: 5; background: var(--card); padding: 10px 16px; border-radius: 99px; } .skip:focus { top: 16px; }
+
+/* The room. --s is one point of the picture, which is 1,120 by 720 points; the pet sits on the middle of the rug. */
+.hero { position: relative; height: clamp(600px, 100svh, 900px); overflow: hidden; container: hero / size; background: #A9764F; }
+.room { --s: max(100cqw / 1120, 100cqh / 720); position: absolute; bottom: 0; left: 0; width: calc(1120 * var(--s)); height: calc(720 * var(--s)); }
+.room img.place { width: 100%; height: 100%; }
+.room .floor { position: absolute; left: calc(16 * var(--s)); top: calc(500 * var(--s)); width: calc(720 * var(--s)); height: calc(220 * var(--s)); filter: blur(calc(4 * var(--s))); }
+.room .pet { position: absolute; left: calc(174 * var(--s)); top: calc(281 * var(--s)); width: calc(364 * var(--s)); height: calc(364 * var(--s)); }
+.room canvas.pet { left: calc(356 * var(--s)); top: calc(463 * var(--s)); width: calc(var(--side, 364) * var(--s)); height: calc(var(--side, 364) * var(--s)); transform: translate(-50%, -50%); }
+.glass { background: var(--glass); box-shadow: inset 0 0 0 1px var(--shine), 0 14px 40px var(--drop); backdrop-filter: blur(22px) saturate(170%); -webkit-backdrop-filter: blur(22px) saturate(170%); }
+.tabs { position: absolute; left: 24px; top: 20px; display: flex; border-radius: 99px; padding: 4px; max-width: calc(100% - 48px); overflow-x: auto; scrollbar-width: none; }
+.tabs a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 8px 16px; border-radius: 99px; white-space: nowrap; } .tabs a:hover { background: var(--clay); }
+.panel { position: absolute; right: 24px; top: 20px; bottom: 24px; width: min(410px, 36%); border-radius: 26px; padding: 30px 32px 28px; display: flex; flex-direction: column; overflow-y: auto; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 22px; letter-spacing: -.01em; margin-left: -6px; } .brand img { width: 52px; height: 52px; }
+.panel h1 { font-size: clamp(33px, 3.5vw, 48px); margin-top: auto; padding-top: 20px; } .panel .lead { margin-top: 16px; }
+.download { display: block; margin-top: 26px; padding: 15px 22px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-weight: 800; font-size: 18px; text-align: center; text-decoration: none; } .download:hover { filter: brightness(1.08); } .download:active { transform: scale(.985); }
+.needs { margin-top: 14px; font-size: 15px; line-height: 1.45; color: var(--muted); text-align: center; } .try { margin-top: auto; padding-top: 20px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.plate { position: absolute; left: 24px; bottom: 24px; display: flex; align-items: center; gap: 18px; padding: 12px 14px 12px 22px; border-radius: 22px; } .plate strong { display: block; font-size: 21px; font-weight: 900; line-height: 1.15; } .plate small { font-size: 14px; color: var(--muted); font-weight: 600; }
+.pill { padding: 9px 17px; border-radius: 99px; font-size: 15px; font-weight: 700; background: var(--clay); } .pill:hover { filter: brightness(.96); }
+
+/* The pet that walks with the pointer. It never takes a click. */
+#walker { position: fixed; left: 0; top: 0; z-index: 10; pointer-events: none; will-change: transform; transition: opacity .3s; }
+
+main > section { width: min(1120px, 100% - 48px); margin-inline: auto; padding-top: clamp(72px, 10vw, 128px); } .lead { max-width: 60ch; } section > .lead { margin-top: 14px; font-size: 19px; }
+
+/* Moves: four pets on a plank, like the shelf in the room. */
+.shelf { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 40px; position: relative; } .shelf li { padding: 0 14px; } .shelf img { width: 118px; height: 148px; margin: 0 auto -9px; position: relative; z-index: 1; }
+.shelf p { border-top: 0; padding-top: 38px; text-align: center; max-width: 24ch; margin-inline: auto; }
+.shelf::before { content: ''; position: absolute; left: 0; right: 0; top: 136px; height: 18px; border-radius: 5px; background: linear-gradient(var(--wood), var(--wood) 55%, var(--wood-dark) 56%); box-shadow: 0 12px 18px -8px var(--drop); }
+.aside { margin-top: 44px; max-width: 60ch; }
+
+/* Breeds: whoever is chosen sits on the rug. */
+.kinds { margin-top: 36px; } .kinds h3 { margin-top: 34px; } .breeds { display: grid; grid-template-columns: repeat(auto-fill, minmax(102px, 1fr)); gap: 18px 8px; margin-top: 14px; }
+.breeds button { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; padding: 8px 4px 6px; border-radius: 16px; position: relative; font-size: 14px; font-weight: 700; line-height: 1.2; }
+.breeds img { width: auto; height: 108px; position: relative; } .breeds span { margin-top: 18px; }
+.breeds button::before { content: ''; position: absolute; left: 50%; top: 91px; width: 104px; height: 38px; margin-left: -52px; border-radius: 50%; background: radial-gradient(closest-side, #C96F4A 0 14%, #E9DCC6 15% 34%, #A4502D 35% 46%, #E9DCC6 47% 60%, #6F7A42 61% 70%, #E9DCC6 71% 84%, #A4502D 85%); opacity: 0; transform: scale(.7); transition: opacity .18s, transform .18s; }
+.breeds button:hover::before { opacity: .35; transform: none; } .breeds button[aria-pressed=true]::before { opacity: 1; transform: none; }
+
+.wardrobe { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 36px; align-items: end; } .wardrobe img { width: 100%; height: auto; }
+.own { margin-top: 56px; padding-left: 26px; border-left: 6px solid var(--olive); border-radius: 3px; } .own p { margin-top: 8px; max-width: 60ch; }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 40px; counter-reset: step; } .steps li { counter-increment: step; } .steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 21px; margin-bottom: 16px; } .steps h3 + p { margin-top: 8px; }
+
+.reads { margin-top: 32px; } .reads > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 40px; padding: 16px 0; border-top: 1.5px solid var(--line); } .reads dt { font-weight: 700; } .reads dd { color: var(--muted); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 44px; } .two p { margin-top: 8px; } .two p + p { margin-top: 12px; }
+
+.questions { margin-top: 28px; } details { border-top: 1.5px solid var(--line); } details:last-of-type { border-bottom: 1.5px solid var(--line); } summary { cursor: pointer; padding: 18px 0; font-weight: 800; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; align-items: center; } summary::-webkit-details-marker { display: none; }
+summary::after { content: ''; flex: none; width: 10px; height: 10px; margin-right: 6px; border: solid var(--accent); border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-3px, -3px); transition: transform .18s; } details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+details > :not(summary) { max-width: 66ch; } details > :last-child { padding-bottom: 24px; } details ol { list-style: decimal; padding-left: 24px; } details li + li { margin-top: 10px; }
+footer { width: min(1120px, 100% - 48px); margin: clamp(72px, 10vw, 120px) auto 48px; font-size: 15px; color: var(--muted); } footer p { max-width: 66ch; } footer p + p { margin-top: 12px; }
+
+@media (max-width: 860px) {
+  .hero { height: auto; overflow: visible; background: none; container-type: inline-size; }
+  .room { --s: max(100cqw / 760, .6px); position: relative; margin-left: clamp(100cqw - 1120 * var(--s), 50cqw - 356 * var(--s), 0px); margin-top: calc(-90 * var(--s)); }
+  .stage { overflow: hidden; } .tabs { left: 12px; top: 12px; max-width: calc(100% - 24px); } .tabs a { padding: 8px 6px; font-size: 13.5px; }
+  .panel { position: relative; right: auto; top: auto; bottom: auto; width: auto; margin: -56px 12px 0; padding: 24px 24px 26px; } .panel h1 { margin-top: 0; font-size: clamp(32px, 8.6vw, 44px); } .try { margin-top: 0; } .plate { display: none; }
+  .shelf { grid-template-columns: 1fr 1fr; gap: 34px 0; } .shelf li { position: relative; } .shelf li::before { content: ''; position: absolute; left: 0; right: 0; top: 136px; height: 18px; background: linear-gradient(var(--wood), var(--wood) 55%, var(--wood-dark) 56%); } .shelf::before { display: none; }
+  .breeds { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); } .wardrobe { grid-template-columns: repeat(4, 1fr); } .steps, .two { grid-template-columns: 1fr; gap: 32px; } .reads > div { grid-template-columns: 1fr; }
+}
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .try { display: none; } }

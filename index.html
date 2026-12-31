@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furrsor: a small pet that walks beside your pointer</title>
+<meta name="description" content="A small cat or dog for your Mac. It follows your pointer, pats your clicks, rolls when you scroll and naps when you rest. Free.">
+<meta name="theme-color" content="#F3EBDD" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#211A15" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Furrsor"><meta property="og:description" content="A small pet that walks beside your pointer. Free, for Mac."><meta property="og:type" content="website"><meta property="og:image" content="https://xyiencefiction.github.io/furrsor-app/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://xyiencefiction.github.io/furrsor-app/"><link rel="alternate" hreflang="en" href="https://xyiencefiction.github.io/furrsor-app/"><link rel="alternate" hreflang="id" href="https://xyiencefiction.github.io/furrsor-app/id/">
+<link rel="icon" type="image/png" href="img/favicon.png"><link rel="preload" href="fonts/nunito.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="site.css">
+<script type="application/json" id="words">{ "cat": "cat", "Cat": "Cat", "Dog": "Dog", "rest": "Let it rest", "walk": "Walk with me" }</script>
+<script type="module" src="js/page.js"></script>
+</head>
+<body>
+<a class="skip" href="#get">Skip to the download</a>
+<header class="hero">
+  <div class="stage"><div class="room">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="img/room-night-small.webp 1344w, img/room-night.webp 2240w" sizes="(max-width: 860px) 150vw, 100vw">
+      <img class="place" src="img/room-day.webp" srcset="img/room-day-small.webp 1344w, img/room-day.webp 2240w" sizes="(max-width: 860px) 150vw, 100vw" width="2240" height="1440" alt="" fetchpriority="high">
+    </picture>
+    <canvas class="floor" hidden></canvas><img class="pet" src="img/oyen.webp" width="800" height="800" alt="Oyen, an orange tabby cat, sits on a striped rug"><canvas class="pet" hidden></canvas>
+  </div></div>
+  <nav class="tabs glass" aria-label="On this page"><a href="#moves">Moves</a><a href="#breeds">Breeds</a><a href="#install">Install</a><a href="#privacy">Privacy</a><a href="#help">Help</a><a href="id/" lang="id" hreflang="id">Indonesia</a></nav>
+  <div class="panel glass" id="get">
+    <p class="brand"><img src="img/icon.webp" width="256" height="256" alt="">Furrsor</p>
+    <h1>A small pet that walks beside your pointer</h1>
+    <p class="lead">It follows you, sits down when you rest, and answers what your pointer does. Choose a cat or a dog, change every part of it, and dress it.</p>
+    <a class="download" href="https://github.com/xyiencefiction/furrsor-app/releases/latest/download/Furrsor.dmg">Download for Mac</a>
+    <p class="needs">Free. Needs a Mac with Apple silicon and macOS&nbsp;26 or newer. <a href="#install">How to install it</a></p>
+    <p class="try">Try it here: move, click, scroll, or hold still.</p>
+  </div>
+  <div class="plate glass"><p><strong id="pet-name">Oyen</strong><small id="pet-kind">Orange tabby, cat</small></p><button class="pill" type="button" id="pet-rest" hidden>Let it rest</button></div>
+</header>
+
+<main>
+  <section id="moves">
+    <h2>It answers what your pointer does</h2>
+    <ul class="shelf">
+      <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/moves/tap-still.webp"><img src="img/moves/tap.webp" width="236" height="296" loading="lazy" alt="An orange cat pats the floor"></picture><p><strong>Click,</strong> and it pats the same spot.</p></li>
+      <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/moves/roll-still.webp"><img src="img/moves/roll.webp" width="236" height="296" loading="lazy" alt="The cat rolls like a ball"></picture><p><strong>Scroll,</strong> and it rolls along.</p></li>
+      <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/moves/lift-still.webp"><img src="img/moves/lift.webp" width="236" height="296" loading="lazy" alt="The cat stands up and holds its paws in the air"></picture><p><strong>Drag a file,</strong> and it helps you carry it.</p></li>
+      <li><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/moves/sleep-still.webp"><img src="img/moves/sleep.webp" width="236" height="296" loading="lazy" alt="The cat is asleep, curled up"></picture><p><strong>Do nothing,</strong> and it falls asleep.</p></li>
+    </ul>
+    <p class="aside">It also knows when to go. While you type, during a film, and in your screenshots it is not there, unless you want it to be.</p>
+  </section>
+
+  <section id="breeds">
+    <h2>51 breeds to start from</h2>
+    <p class="lead">Choose one, and it takes Oyen’s place on this page. In the app you can then change its ears, tail, coat, eyes and voice.</p>
+    <div class="kinds"><h3>Cats</h3><ul class="breeds" id="cats"></ul><h3>Dogs</h3><ul class="breeds" id="dogs"></ul></div>
+  </section>
+
+  <section id="wear">
+    <h2>81 things to wear</h2>
+    <p class="lead">Give each one its own colours and pattern. Keep one outfit for the day and another for the night.</p>
+    <ul class="wardrobe">
+      <li><img src="img/wear/orange-tabby.webp" width="252" height="373" loading="lazy" alt="Orange cat with a wizard hat"></li><li><img src="img/wear/corgi.webp" width="252" height="373" loading="lazy" alt="Corgi dressed as a bee"></li><li><img src="img/wear/siamese.webp" width="252" height="373" loading="lazy" alt="Siamese cat with a crown and a red cape"></li><li><img src="img/wear/pug.webp" width="252" height="373" loading="lazy" alt="Pug in an astronaut suit"></li><li><img src="img/wear/shiba.webp" width="252" height="373" loading="lazy" alt="Shiba in a batik shirt"></li><li><img src="img/wear/calico.webp" width="252" height="373" loading="lazy" alt="Calico cat with a beanie and a winter scarf"></li><li><img src="img/wear/golden-retriever.webp" width="252" height="373" loading="lazy" alt="Golden retriever with pixel glasses and a gold chain"></li><li><img src="img/wear/husky.webp" width="252" height="373" loading="lazy" alt="Husky in a swim ring"></li>
+    </ul>
+    <div class="own" id="maker"><h3>Or bring your own cat or dog</h3><p>Furrsor Maker turns a photo of your pet into a pet for the app, and a recording into its voice. It is a page on claude.ai, and you need a Claude account for it. The app shows you the way.</p></div>
+  </section>
+
+  <section id="install">
+    <h2>Install it</h2>
+    <p class="lead">Furrsor is made by one person, without Apple’s paid program for developers. So macOS stops it the first time, and you let it in once.</p>
+    <ol class="steps">
+      <li><h3>Move it to Applications</h3><p>Open the file you downloaded and drag Furrsor onto Applications.</p></li>
+      <li><h3>Open it, then click Done</h3><p>macOS says that Furrsor was not opened. Click <strong>Done</strong>, not Move to Trash.</p></li>
+      <li><h3>Let it in</h3><p>Open <strong>System Settings</strong>, then <strong>Privacy &amp; Security</strong>. Scroll down, click <strong>Open Anyway</strong> beside Furrsor, and enter your password.</p></li>
+    </ol>
+    <p class="aside">Your pet waits in Furrsor’s window. Later, the cat in the menu bar opens everything. New versions install from inside the app.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>What Furrsor can see</h2>
+    <p class="lead">It asks for no permission. macOS lets every app see the following, and this is all that Furrsor uses.</p>
+    <dl class="reads">
+      <div><dt>Where your pointer is, when you click, and how you scroll</dt><dd>So the pet can follow and answer.</dd></div>
+      <div><dt>How many keys you pressed, never which ones</dt><dd>So the pet can step aside while you type.</dd></div>
+      <div><dt>Which app is in front, and where windows are. Not their titles, not what is in them</dt><dd>So it can rest in the apps you choose, and sit on a window.</dd></div>
+      <div><dt>Whether a film is playing, and whether the screen is locked or recorded</dt><dd>So it can go away in time.</dd></div>
+      <div><dt>Battery, charger, volume, light or dark, and the time</dt><dd>So it can yawn, jump, hush, or say good night.</dd></div>
+    </dl>
+    <div class="two">
+      <div><h3>What it keeps</h3><p>Your pets, outfits, settings, and recordings you add yourself. They stay on your Mac, in Furrsor’s own folder.</p><p>Where your pointer was, what you clicked and how many keys you pressed is forgotten at once. It is written nowhere.</p></div>
+      <div><h3>What it sends</h3><p>Nothing about you, your Mac or your pet.</p><p>The app has no right to go online. Only when you switch on “Look for updates once a day”, or click “Check for Updates…”, a small helper asks GitHub for the list of versions. As with any web page, GitHub then sees your internet address.</p><p>If you connect Claude Code, it tells Furrsor one word, such as “reading” or “done”, and the number of its process. Your prompts, files and answers never come to Furrsor.</p></div>
+    </div>
+  </section>
+
+  <section id="help">
+    <h2>Is something wrong?</h2>
+    <div class="questions">
+      <details><summary>There is no pet</summary><p>Click the cat in the menu bar. The first line says why. Often a film is running, the screen is recorded, or you just typed.</p></details>
+      <details><summary>There is no cat in the menu bar</summary><p>Open Furrsor again from Applications. Its window opens.</p></details>
+      <details><summary>How do I remove Furrsor?</summary>
+        <ol>
+          <li>If “Open at Login” is on, switch it off. Then click the cat in the menu bar and choose <strong>Quit Furrsor</strong>.</li>
+          <li>If you connected Claude Code, take Furrsor’s lines out of its settings. “Set Up…” in the menu shows which ones they are.</li>
+          <li>Drag Furrsor from Applications to the Trash.</li>
+          <li>To remove your pets and settings too, choose <strong>Go &gt; Go to Folder…</strong> in Finder, enter <code>~/Library/Containers</code>, and put the folder <strong>Furrsor</strong> into the Trash. This deletes your pets, so export the ones you want to keep first.</li>
+        </ol>
+      </details>
+      <details><summary>It is something else</summary><p>Write to <a href="mailto:lexyfilbert@gmail.com?subject=Furrsor">lexyfilbert@gmail.com</a>. Say which macOS you have, which version “About Furrsor” shows, and what you did just before.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Made by Lexy. Furrsor began with the idea of <a href="https://github.com/Leolty/purrsor">Purrsor</a> by Leolty, and a part of its code comes from there. “About Furrsor” in the app names everybody whose work is in it.</p>
+  <p>This page counts no visits and sets no cookies. The letters are <a href="fonts/nunito-LICENSE.txt">Nunito</a>.</p>
+  <p><a href="id/" lang="id" hreflang="id">Halaman ini dalam bahasa Indonesia</a></p>
+</footer>
+</body>
+</html>
