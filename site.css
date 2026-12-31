@@ -63,7 +63,7 @@ main > section { width: min(1120px, 100% - 48px); margin-inline: auto; padding-t
 .breeds button:hover::before { opacity: .35; transform: none; } .breeds button[aria-pressed=true]::before { opacity: 1; transform: none; }
 
 .wardrobe { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 36px; align-items: end; } .wardrobe img { width: 100%; height: auto; }
-.own { margin-top: 56px; padding-left: 26px; border-left: 6px solid var(--olive); border-radius: 3px; } .own p { margin-top: 8px; max-width: 60ch; }
+.own { margin-top: 56px; padding-left: 26px; border-left: 6px solid var(--olive); border-radius: 3px; } .own p { margin-top: 8px; max-width: 60ch; } .own .pill { display: inline-block; margin-top: 16px; color: var(--ink); text-decoration: none; }
 
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 40px; counter-reset: step; } .steps li { counter-increment: step; } .steps li::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 900; font-size: 21px; margin-bottom: 16px; } .steps h3 + p { margin-top: 8px; }
 
