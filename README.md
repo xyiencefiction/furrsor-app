@@ -4,7 +4,7 @@ A small cat or dog that walks beside your pointer on a Mac. It follows you, sits
 
 ![Oyen, an orange tabby cat, sits in Furrsor's room](img/share.jpg)
 
-**[Download and more](https://xyiencefiction.github.io/furrsor-app/)** | **[Bahasa Indonesia](https://xyiencefiction.github.io/furrsor-app/id/)**
+**[Download and more](https://xyiencefiction.github.io/furrsor-app/)**
 
 Free. Needs a Mac with Apple silicon and macOS 26 or newer. So far it was tried on macOS 27 only.
 
